@@ -14,10 +14,14 @@ if (!isset($_SESSION['user_id'])) {
 // Check if the request method is POST
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Database connection parameters
-    $servername = "localhost";
-    $username = "root";
-    $password = ""; // SQL password
-    $database = "sizzling"; // database name
+    $servername = getenv('DB_HOST') ?: 'localhost';
+    $username = getenv('DB_USER') ?: '';
+    $password = getenv('DB_PASS') ?: '';
+    $database = getenv('DB_NAME') ?: 'sizzling';
+
+    if ($username === '') {
+        die("Database configuration error: DB_USER environment variable is not set.");
+    }
 
     // Create connection
     $conn = new mysqli($servername, $username, $password, $database);

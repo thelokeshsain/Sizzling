@@ -2,10 +2,14 @@
 session_start(); // Start or resume existing session
 
 // Database connection parameters
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "sizzling";
+$servername = getenv('DB_HOST') ?: 'localhost';
+$username = getenv('DB_USER') ?: '';
+$password = getenv('DB_PASS') ?: '';
+$database = getenv('DB_NAME') ?: 'sizzling';
+
+if ($username === '') {
+    die("Database configuration error: DB_USER environment variable is not set.");
+}
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $database);
